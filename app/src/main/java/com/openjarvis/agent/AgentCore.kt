@@ -82,7 +82,7 @@ RULES:
 - If a task is impossible to do safely, return: [{"action":"error","message":"reason"}]
 """.trimIndent()
 
-fun executeTask(cleanCommand: String) {
+    fun executeTask(cleanCommand: String) {
         workingMemory = TaskWorkingMemory()
         
         scope.launch {
@@ -191,6 +191,7 @@ fun executeTask(cleanCommand: String) {
                 graphifyRepo.logTask(cleanCommand, "failed: ${e.message}", "", 0)
             }
         }
+    }
     }
 
     suspend fun testConnection(): Result<Long> {
