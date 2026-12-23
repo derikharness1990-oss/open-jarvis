@@ -9,7 +9,7 @@ import kotlinx.coroutines.delay
 
 class SelfHealingExecutor(private val context: Context) {
     
-    private val screenReader = JarvisAccessibilityService.instance?.let(::ScreenReader)
+    private val screenReader: ScreenReader? get() = JarvisAccessibilityService.instance?.let(::ScreenReader)
     private val graphifyRepo = GraphifyRepository(context)
     private val llm = UniversalAdapter(context)
     
