@@ -29,7 +29,7 @@ class AgentCore(private val context: Context) {
     private val graphifyRepo = GraphifyRepository(context)
     private val analysisEngine = AnalysisEngine(context)
     private val universalAdapter = UniversalAdapter(context)
-    private val screenReader = JarvisAccessibilityService.instance?.let(::ScreenReader)
+    private val screenReader: ScreenReader? get() = JarvisAccessibilityService.instance?.let(::ScreenReader)
     private val visionModule = VisionModule.getInstance(context)
     private val taskRouter = TaskRouter(context)
     private val appAnalyzer = AppAnalyzer(context)
