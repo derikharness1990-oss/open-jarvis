@@ -53,7 +53,7 @@ class AIAppInteractor(private val context: Context) {
     fun extractResponse(meta: AIAppMeta): String {
         when (meta.responseExtraction) {
             ResponseExtraction.SCREEN_TEXT -> {
-                return screenReader.extractAllText()
+                return screenReader?.extractAllText() ?: ""
             }
             ResponseExtraction.OCR_REQUIRED -> {
                 return screenReader.extractAllText()
