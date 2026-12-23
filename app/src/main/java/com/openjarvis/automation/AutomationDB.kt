@@ -2,6 +2,8 @@ package com.openjarvis.automation
 
 import android.content.Context
 import androidx.room.*
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 
@@ -71,12 +73,21 @@ interface AutomationDao {
     suspend fun delete(id: String)
 }
 
-@Database(entities = [AutomationEntity::class], version = 1, exportSchema = false)
+@Database(entities = [AutomationEntity::class], version = 2, exportSchema = false)
 abstract class AutomationDB : RoomDatabase() {
     abstract fun automationDao(): AutomationDao
     
     companion object {
         @Volatile private var INSTANCE: AutomationDB? = null
+
+        // v1 -> v2: persist one-time schedule timestamps (scheduleAtMs).
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE automations ADD COLUMN scheduleAtMs INTEGER NOT NULL DEFAULT 0"
+                )
+            }
+        }
         
         fun getInstance(context: Context): AutomationDB {
             return INSTANCE ?: synchronized(this) {
@@ -84,7 +95,7 @@ abstract class AutomationDB : RoomDatabase() {
                     context.applicationContext,
                     AutomationDB::class.java,
                     "automations.db"
-                ).build().also { INSTANCE = it }
+                ).addMigrations(MIGRATION_1_2).build().also { INSTANCE = it }
             }
         }
     }
