@@ -103,7 +103,7 @@ class AutomationManager(private val context: Context) {
             is AutomationSchedule.Interval -> {
                 PeriodicWorkRequestBuilder<AutomationWorker>(
                     schedule.intervalMs, TimeUnit.MILLISECONDS,
-                    1, TimeUnit.MINUTES
+                    1L, TimeUnit.MINUTES
                 )
                     .setConstraints(constraints)
                     .setInputData(inputData)
