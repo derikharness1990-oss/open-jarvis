@@ -103,7 +103,7 @@ class AutomationManager(private val context: Context) {
             is AutomationSchedule.Interval -> {
                 PeriodicWorkRequestBuilder<AutomationWorker>(
                     schedule.intervalMs, TimeUnit.MILLISECONDS,
-                    1, TimeUnit.MINUTES
+                    1L, TimeUnit.MINUTES
                 )
                     .setConstraints(constraints)
                     .setInputData(inputData)
@@ -123,8 +123,19 @@ class AutomationManager(private val context: Context) {
             }
         }
         
-        WorkManager.getInstance(context)
-            .enqueueUniqueWork(automation.id, ExistingWorkPolicy.REPLACE, request)
+        val workManager = WorkManager.getInstance(context)
+        when (request) {
+            is PeriodicWorkRequest -> workManager.enqueueUniquePeriodicWork(
+                automation.id,
+                ExistingPeriodicWorkPolicy.REPLACE,
+                request
+            )
+            is OneTimeWorkRequest -> workManager.enqueueUniqueWork(
+                automation.id,
+                ExistingWorkPolicy.REPLACE,
+                request
+            )
+        }
     }
     
     private fun cancelAutomation(id: String) {

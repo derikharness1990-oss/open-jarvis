@@ -5,6 +5,7 @@ import org.json.JSONObject
 
 data class Action(
     val action: String,
+    val description: String? = null,
     val packageName: String? = null,
     val label: String? = null,
     val text: String? = null,
@@ -62,6 +63,7 @@ object ActionJsonParser {
                 val obj = jsonArray.getJSONObject(i)
                 Action(
                     action = obj.getString("action"),
+                    description = obj.optString("description", null).takeIf { it.isNotBlank() },
                     packageName = obj.optString("package", null).takeIf { it.isNotBlank() },
                     label = obj.optString("label", null).takeIf { it.isNotBlank() },
                     text = obj.optString("text", null).takeIf { it.isNotBlank() },
