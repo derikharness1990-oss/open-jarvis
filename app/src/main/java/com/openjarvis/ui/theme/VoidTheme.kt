@@ -20,3 +20,17 @@ object VoidColor {
     val BorderSubtle = Color(0x22FFFFFF)
     val BorderGlow = Violet.copy(alpha = 0.55f)
 }
+
+
+@androidx.compose.runtime.Composable
+fun OpenJarvisTheme(content: @androidx.compose.runtime.Composable () -> Unit) {
+    androidx.compose.material3.MaterialTheme(
+        colorScheme = androidx.compose.material3.darkColorScheme(
+            primary = VoidColor.Violet,
+            secondary = VoidColor.Cyan,
+            background = VoidColor.Void950,
+            surface = VoidColor.Void900
+        ),
+        content = content
+    )
+}
