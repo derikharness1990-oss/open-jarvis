@@ -17,7 +17,7 @@ data class AutomationEntity(
     val scheduleMinute: Int = 0,
     val scheduleDayOfWeek: Int = 0,
     val scheduleIntervalMs: Long = 0,
-    val scheduleAtMs: Long = 0,
+    @ColumnInfo(defaultValue = "0") val scheduleAtMs: Long = 0,
     val enabled: Boolean = true,
     val lastRun: Long? = null,
     val lastResult: String? = null,
